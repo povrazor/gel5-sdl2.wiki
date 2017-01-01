@@ -6,20 +6,21 @@ To build GEL5-SDL2, you need the following libraries:
 # Building v8
 V8 uses a custom toolchain known as [Depot-Tools](http://www.chromium.org/developers/how-tos/install-depot-tools).
 
-```
-cd ~
+```sh
+cd ~   # Assuming you want it in your home folder
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 ```
 
 While you're building v8, you will want to add Depot-Tools to your path. You can do this temporarily as follows:
 
-```
+```sh
+cd ~   # Assuming depot-tools are in your home folder
 export PATH=`pwd`/depot_tools:"$PATH"
 ```
 
 With Depot-Tools installed, you can checkout the source by doing the following (**NOTE:** This will take a while).
 
-```
+```sh
 fetch v8
 ```
 
@@ -27,7 +28,7 @@ This creates a v8 folder with everything you need in it.
 
 Any time you want to update v8, you can do the following.
 
-```
+```sh
 cd v8
 git pull origin
 gclient sync
@@ -41,7 +42,7 @@ At the time of this writing, that's version `55`.
 
 To checkout that version, do the following.
 
-```
+```sh
 cd v8
 git checkout -b 5.5 -t branch-heads/5.5
 ```
@@ -50,7 +51,7 @@ Notice that the `55` becomes `5.5`.
 
 To build (will take a while):
 
-```
+```sh
 cd v8
 make x64.release
 ```
