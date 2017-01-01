@@ -4,6 +4,7 @@ To build GEL5-SDL2, you need the following libraries:
 * v8 (JavaScript Engine)
 
 # Building v8
+### Fetching The Tools
 V8 uses a custom toolchain known as [Depot-Tools](http://www.chromium.org/developers/how-tos/install-depot-tools).
 
 ```sh
@@ -18,6 +19,7 @@ cd ~   # Assuming depot-tools are in your home folder
 export PATH=`pwd`/depot_tools:"$PATH"
 ```
 
+### Fetching the Code
 With Depot-Tools installed, you can checkout the source by doing the following (**NOTE:** This will take a while).
 
 ```sh
@@ -27,13 +29,14 @@ fetch v8
 
 This creates a v8 folder with everything you need in it.
 
-Any time you want to update v8, you can do the following.
+You should now do this:
 
 ```sh
 cd Work/v8
 git pull origin
 gclient sync
 ```
+Any time you want to update v8, you should repeat the above.
 
 v8 gets **A LOT** of updates. To keep things simple, we should use the current stable version of v8. Tracking this can be a bit of a pain, so the easy way to know the current stable version number is by checking OmahaProxy, and looking for the major version tagged "stable".
 
@@ -50,20 +53,21 @@ git checkout -b 5.5 -t branch-heads/5.5
 
 Notice that the `55` becomes `5.5`.
 
-To build (will take a while):
+### Building
+This process is a bit ridiculous, and may take you an hour.
 
-```sh
-cd Work/v8
-make x64.release
-```
-
-# Future
-
-Modern Depot-Tools uses a custom build tool named [GN](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs) (formely Gyp, and Scons). I'm not sure yet where this comes in to play though.
+To build the dependencies:
 
 ```sh
 cd Work/v8
 tools/dev/v8gen.py x64.release
 ninja -C out.gn/x64.release
+```
+
+To build the libraries:
+
+```sh
+cd Work/v8
+make x64.release
 ```
 
