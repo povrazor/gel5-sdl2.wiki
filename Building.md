@@ -3,6 +3,18 @@ To build GEL5-SDL2, you need the following libraries:
 * SDL2 (Cross Platform Graphics/Hardware Abstraction)
 * v8 (JavaScript Engine)
 
+# Building SDL2
+SDL uses Mercurial, not GIT.
+
+```
+cd Work   # Or wherever you like to build things
+hg clone https://hg.libsdl.org/SDL
+cd SDL
+./configure
+make -j 4
+sudo make install
+```
+
 # Building v8
 ### Fetching The Tools
 V8 uses a custom toolchain known as [Depot-Tools](http://www.chromium.org/developers/how-tos/install-depot-tools).
