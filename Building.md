@@ -61,3 +61,9 @@ make x64.release
 
 Modern Depot-Tools uses a custom build tool named [GN](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs) (formely Gyp, and Scons). I'm not sure yet where this comes in to play though.
 
+```sh
+cd Work/v8
+tools/dev/v8gen.py x64.release
+ninja -C out.gn/x64.release
+```
+
