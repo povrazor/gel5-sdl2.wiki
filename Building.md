@@ -6,7 +6,7 @@ To build GEL5-SDL2, you need the following libraries:
 # Building SDL2
 SDL uses Mercurial, not GIT.
 
-```
+```sh
 cd Work   # Or wherever you like to build things
 hg clone https://hg.libsdl.org/SDL
 cd SDL
