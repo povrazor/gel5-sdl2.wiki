@@ -21,6 +21,7 @@ export PATH=`pwd`/depot_tools:"$PATH"
 With Depot-Tools installed, you can checkout the source by doing the following (**NOTE:** This will take a while).
 
 ```sh
+cd Work    # Or wherever you like to put repos
 fetch v8
 ```
 
@@ -29,7 +30,7 @@ This creates a v8 folder with everything you need in it.
 Any time you want to update v8, you can do the following.
 
 ```sh
-cd v8
+cd Work/v8
 git pull origin
 gclient sync
 ```
@@ -43,7 +44,7 @@ At the time of this writing, that's version `55`.
 To checkout that version, do the following.
 
 ```sh
-cd v8
+cd Work/v8
 git checkout -b 5.5 -t branch-heads/5.5
 ```
 
@@ -52,7 +53,7 @@ Notice that the `55` becomes `5.5`.
 To build (will take a while):
 
 ```sh
-cd v8
+cd Work/v8
 make x64.release
 ```
 
