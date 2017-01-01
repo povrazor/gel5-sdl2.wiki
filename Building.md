@@ -11,7 +11,7 @@ cd Work   # Or wherever you like to build things
 hg clone https://hg.libsdl.org/SDL
 cd SDL
 ./configure
-make -j 4
+make -j 4    # 4 threads
 sudo make install
 ```
 
