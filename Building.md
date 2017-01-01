@@ -37,7 +37,25 @@ v8 gets **A LOT** of updates. To keep things simple, we should use the current s
 
 https://omahaproxy.appspot.com/
 
-At the time of this writing, that's version `55.0`.
+At the time of this writing, that's version `55`.
 
-Depot-Tools uses a custom build tool named [GN](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs) (formely Gyp, and Scons).
+To checkout that version, do the following.
+
+```
+cd v8
+git checkout -b 5.5 -t branch-heads/5.5
+```
+
+Notice that the `55` becomes `5.5`.
+
+To build (will take a while):
+
+```
+cd v8
+make x64.release
+```
+
+# Future
+
+Modern Depot-Tools uses a custom build tool named [GN](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs) (formely Gyp, and Scons). I'm not sure yet where this comes in to play though.
 
