@@ -1,5 +1,43 @@
 To build GEL5-SDL2, you need the following libraries:
 
-* SDL2
-* v8
+* SDL2 (Cross Platform Graphics/Hardware Abstraction)
+* v8 (JavaScript Engine)
+
+# Building v8
+V8 uses a custom toolchain known as [Depot-Tools](http://www.chromium.org/developers/how-tos/install-depot-tools).
+
+```
+cd ~
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+```
+
+While you're building v8, you will want to add Depot-Tools to your path. You can do this temporarily as follows:
+
+```
+export PATH=`pwd`/depot_tools:"$PATH"
+```
+
+With Depot-Tools installed, you can checkout the source by doing the following (**NOTE:** This will take a while).
+
+```
+fetch v8
+```
+
+This creates a v8 folder with everything you need in it.
+
+Any time you want to update v8, you can do the following.
+
+```
+cd v8
+git pull origin
+gclient sync
+```
+
+v8 gets **A LOT** of updates. To keep things simple, we should use the current stable version of v8. Tracking this can be a bit of a pain, so the easy way to know the current stable version number is by checking OmahaProxy, and looking for the major version tagged "stable".
+
+https://omahaproxy.appspot.com/
+
+At the time of this writing, that's version `55.0`.
+
+Depot-Tools uses a custom build tool named [GN](https://chromium.googlesource.com/chromium/src/+/master/tools/gn/docs) (formely Gyp, and Scons).
 
